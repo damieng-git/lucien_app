@@ -16,18 +16,23 @@ function getLayout() {
 }
 
 function renderPage(res, page, title, pageScript) {
-  const contentPath = path.join(viewsDir, `${page}.ejs`);
-  const content = ejs.render(
-    fs.readFileSync(contentPath, 'utf8'),
-    { page, title }
-  );
-  const html = ejs.render(getLayout(), {
-    page,
-    title,
-    pageScript: pageScript || null,
-    content
-  });
-  res.send(html);
+  try {
+    const contentPath = path.join(viewsDir, `${page}.ejs`);
+    const content = ejs.render(
+      fs.readFileSync(contentPath, 'utf8'),
+      { page, title }
+    );
+    const html = ejs.render(getLayout(), {
+      page,
+      title,
+      pageScript: pageScript || null,
+      content
+    });
+    res.send(html);
+  } catch (err) {
+    console.error(`Error rendering page "${page}":`, err);
+    res.status(500).send('Internal Server Error');
+  }
 }
 
 router.get('/', (req, res) => renderPage(res, 'index', 'Accueil', 'index'));

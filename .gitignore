@@ -5,3 +5,5 @@ data/household.db-shm
 backups/
 .env
 .DS_Store
+*.log
+npm-debug.log*

@@ -133,10 +133,10 @@ if (paymentsData?.payments?.length) {
   console.log(`  Payments: ${count} inserted (${paymentsData.payments.length} total in seed)`);
 }
 
-// Recipes (future)
+// Recipes
 const recipesData = loadSeed('recipes.json');
 if (recipesData?.recipes?.length) {
-  console.log(`  Recipes: ${recipesData.recipes.length} found (table not yet created)`);
+  console.log(`  Recipes: ${recipesData.recipes.length} found in seed (insert not yet implemented)`);
 }
 
 console.log('Seed complete.');

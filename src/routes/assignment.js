@@ -3,7 +3,7 @@ const db = require('../db');
 
 router.get('/:taskId', (req, res) => {
   try {
-    const taskId = parseInt(req.params.taskId, 10);
+    const taskId = req.params.taskId;
     const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(taskId);
     if (!task) return res.status(404).json({ error: 'Task not found' });
 
