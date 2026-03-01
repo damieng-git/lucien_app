@@ -1,0 +1,57 @@
+<div class="page-header">
+  <h1 class="page-title">📝 Listes</h1>
+  <button class="btn btn-primary btn-sm" onclick="App.openModal('list-modal')">+ Nouvelle liste</button>
+</div>
+
+<div id="lists-container"></div>
+
+<!-- Add list modal -->
+<div id="list-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('list-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Nouvelle liste</h2>
+
+    <div class="form-group">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-input" id="list-title" placeholder="Courses, Emmenagement...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Type de liste</label>
+      <select class="form-input" id="list-type">
+        <option value="general">Générale</option>
+        <option value="grocery">🛒 Courses</option>
+        <option value="wishlist">🎁 Souhaits</option>
+        <option value="notes">📝 Notes</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Icône</label>
+      <input type="text" class="form-input" id="list-icon" placeholder="🛒" maxlength="2">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Visible pour</label>
+      <div class="form-radio-group">
+        <label class="form-radio">
+          <input type="radio" name="list-visible" value="both" checked>
+          Les deux
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="list-visible" value="damien">
+          Damien
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="list-visible" value="lucie">
+          Lucie
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('list-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="App.closeModal('list-modal');App.showToast('Liste créée ✓')">Créer</button>
+    </div>
+  </div>
+</div>

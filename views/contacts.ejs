@@ -1,0 +1,72 @@
+<div class="page-header">
+  <h1 class="page-title">👥 Contacts</h1>
+  <button class="btn btn-primary btn-sm" onclick="ContactsPage.openModal(null)">+ Ajouter</button>
+</div>
+
+<div class="chips-scroll" id="contact-filter-chips">
+  <span class="chip active" data-filter="all">Tous</span>
+  <span class="chip" data-filter="Famille">👨‍👩‍👧 Famille</span>
+  <span class="chip" data-filter="Amis">🫂 Amis</span>
+  <span class="chip" data-filter="Collègue">💼 Collègue</span>
+  <span class="chip" data-filter="Autre">📌 Autre</span>
+</div>
+
+<div id="contacts-list"></div>
+
+<!-- Contact modal -->
+<div id="contact-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('contact-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="contact-modal-title">Nouveau contact</h2>
+
+    <div class="form-group">
+      <label class="form-label">Nom</label>
+      <input type="text" class="form-input" id="contact-name" placeholder="Maman, Thomas, Sophie...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Relation</label>
+      <select class="form-select" id="contact-relationship">
+        <option value="Famille">👨‍👩‍👧 Famille</option>
+        <option value="Amis">🫂 Amis</option>
+        <option value="Collègue">💼 Collègue</option>
+        <option value="Voisin">🏘️ Voisin</option>
+        <option value="Autre">📌 Autre</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Anniversaire</label>
+      <input type="date" class="form-input" id="contact-birthday">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Téléphone</label>
+      <input type="tel" class="form-input" id="contact-phone" placeholder="06 12 34 56 78">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="contact-email" placeholder="email@example.com">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes (idées cadeaux, allergies...)</label>
+      <textarea class="form-textarea" id="contact-notes" placeholder="Aime les livres, allergique aux noix..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Visible pour</label>
+      <div class="form-radio-group">
+        <label class="form-radio"><input type="radio" name="contact-visible" value="both" checked> Les deux</label>
+        <label class="form-radio"><input type="radio" name="contact-visible" value="damien"> Damien</label>
+        <label class="form-radio"><input type="radio" name="contact-visible" value="lucie"> Lucie</label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('contact-modal')">Annuler</button>
+      <button class="btn btn-primary" id="contact-save-btn" onclick="ContactsPage.save()">Enregistrer</button>
+    </div>
+  </div>
+</div>

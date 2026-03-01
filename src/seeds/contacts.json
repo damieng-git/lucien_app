@@ -1,0 +1,11 @@
+{
+  "contacts": [
+    { "name": "Maman (Damien)", "relationship": "Famille", "birthday": "1968-05-14", "visible_to": "both", "notes": "Aime les livres, la cuisine, les fleurs" },
+    { "name": "Papa (Damien)", "relationship": "Famille", "birthday": "1965-09-22", "visible_to": "both", "notes": "Whisky, outils, jardinage" },
+    { "name": "Maman (Lucie)", "relationship": "Famille", "birthday": "1970-03-08", "visible_to": "both", "notes": "Bijoux, spa, chocolat" },
+    { "name": "Papa (Lucie)", "relationship": "Famille", "birthday": "1967-11-30", "visible_to": "both", "notes": "Livres d'histoire, vin" },
+    { "name": "Marie", "relationship": "Amie", "birthday": "1993-07-19", "visible_to": "lucie", "notes": "Amie d'enfance de Lucie" },
+    { "name": "Thomas", "relationship": "Ami", "birthday": "1992-01-25", "visible_to": "damien", "notes": "Collègue et ami de Damien" },
+    { "name": "Sophie & Pierre", "relationship": "Amis", "birthday": null, "visible_to": "both", "notes": "Voisins du 3ème" }
+  ]
+}

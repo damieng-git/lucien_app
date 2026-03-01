@@ -1,0 +1,43 @@
+<h1 class="page-title">📋 Toutes les tâches</h1>
+
+<!-- Person selector -->
+<div class="person-selector">
+  <button class="person-chip active" data-person="damien" onclick="App.filterPerson('damien', this)">
+    <div class="avatar">D</div>
+    Damien
+  </button>
+  <button class="person-chip" data-person="lucie" onclick="App.filterPerson('lucie', this)">
+    <div class="avatar lucie">L</div>
+    Lucie
+  </button>
+</div>
+
+<div class="chips-scroll" id="category-chips">
+  <span class="chip active" data-category="all">🏠 Tout</span>
+  <span class="chip" data-category="Cuisine & Repas">🍳 Cuisine</span>
+  <span class="chip" data-category="Ménage">🧹 Ménage</span>
+  <span class="chip" data-category="Salle de bain">🛁 SdB</span>
+  <span class="chip" data-category="Linge">🧺 Linge</span>
+  <span class="chip" data-category="Chambre & Linge de maison">🛏️ Chambre</span>
+  <span class="chip" data-category="Chat">🐱 Chat</span>
+  <span class="chip" data-category="Courses & Achats">🛒 Courses</span>
+  <span class="chip" data-category="Administratif & Organisation">📄 Admin</span>
+  <span class="chip" data-category="Entretien">🔧 Entretien</span>
+  <span class="chip" data-category="Charge mentale">🧠 Charge mentale</span>
+</div>
+
+<!-- Task lists rendered by JS -->
+<section class="section" id="overdue-section" style="display:none">
+  <h3 class="section-title" id="overdue-title">En retard</h3>
+  <div class="card" id="overdue-list"></div>
+</section>
+
+<section class="section" id="due-section" style="display:none">
+  <h3 class="section-title">À faire</h3>
+  <div class="card" id="due-list"></div>
+</section>
+
+<section class="section" id="upcoming-section" style="display:none">
+  <h3 class="section-title">À venir</h3>
+  <div class="card" id="upcoming-list"></div>
+</section>

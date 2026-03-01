@@ -1,0 +1,409 @@
+/* ─────────────────────────────────────
+   Task Items
+   ───────────────────────────────────── */
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+
+.task-details {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.task-detail-sep::before {
+  content: '·';
+  margin: 0 2px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─────────────────────────────────────
+   Status dot (for task lists)
+   ───────────────────────────────────── */
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.status-dot.overdue { background: var(--danger); }
+.status-dot.due { background: var(--warning); }
+.status-dot.ok { background: var(--primary-light); }
+.status-dot.done { background: var(--success); }
+.status-dot.upcoming { background: var(--text-muted); }
+
+/* ─────────────────────────────────────
+   Task action group (Fait + Reporter)
+   ───────────────────────────────────── */
+
+.task-action-group {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────
+   Task assignment labels
+   ───────────────────────────────────── */
+
+.task-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.task-label.mine {
+  color: var(--primary);
+}
+
+.task-label.ours {
+  color: var(--accent);
+}
+
+.task-label.theirs {
+  color: var(--text-muted);
+}
+
+/* ─────────────────────────────────────
+   Muted task row (other person's task)
+   ───────────────────────────────────── */
+
+.task-item.muted {
+  opacity: 0.65;
+}
+
+.task-item.muted:hover {
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────
+   Activity Feed
+   ───────────────────────────────────── */
+
+.activity-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ─────────────────────────────────────
+   Expense Items
+   ───────────────────────────────────── */
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.expense-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-desc {
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+}
+
+.expense-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────────
+   Category distribution pies
+   ───────────────────────────────────── */
+
+.cat-pies-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cat-pies-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 56px;
+  flex-shrink: 0;
+}
+
+.cat-pie-chart {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.cat-pie-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  background: var(--bg-card);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.cat-pie-label {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-pie-pct {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ─────────────────────────────────────
+   Mobile compact task rows
+   ───────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .task-item {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .task-info {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .task-details {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .task-action-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .view-toggle-btn { display: none; }
+}
+
+/* ─────────────────────────────────────
+   Tasks table (desktop)
+   ───────────────────────────────────── */
+
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.tasks-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  z-index: 1;
+}
+
+.tasks-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.tasks-table tr:hover td {
+  background: var(--bg-warm);
+}
+
+.tasks-table .cat-header td {
+  padding: 10px 10px 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.tasks-table .cat-header:hover td {
+  background: var(--bg);
+}
+
+.tasks-table .archived-row td {
+  opacity: 0.5;
+}
+
+.tasks-table .inline-input {
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  color: inherit;
+  transition: border-color 0.15s;
+}
+
+.tasks-table .inline-input:focus {
+  border-color: var(--primary);
+  outline: none;
+  background: var(--bg-card);
+}
+
+.tasks-table .inline-select {
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  cursor: pointer;
+}
+
+.tasks-table .inline-select:focus {
+  border-color: var(--primary);
+  outline: none;
+  background: var(--bg-card);
+}
+
+/* ─────────────────────────────────────
+   Desktop: compact single-row task items
+   ───────────────────────────────────── */
+
+@media (min-width: 768px) {
+  .task-item {
+    align-items: center;
+  }
+
+  .task-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .task-name {
+    white-space: nowrap;
+  }
+
+  .task-details {
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .tasks-table-wrap {
+    max-width: 100%;
+  }
+}

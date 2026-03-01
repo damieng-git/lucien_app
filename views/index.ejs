@@ -1,0 +1,163 @@
+<div id="weather-card" class="card card-highlight mb-16" style="display:none">
+  <div id="weather-cities" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+  <div id="weather-suggestion" style="font-size:0.8125rem;color:var(--text-muted);margin-top:8px;display:none"></div>
+</div>
+
+<!-- Greeting -->
+<h1 class="page-title">Bonjour</h1>
+
+<!-- Quick add -->
+<div class="section" id="quick-add-section">
+  <button class="btn btn-primary btn-block" onclick="App.openModal('add-task-modal')">+ Ajouter une tâche</button>
+</div>
+
+<!-- Progress -->
+<div class="progress-container">
+  <div class="progress-header">
+    <span class="progress-title">Aujourd'hui</span>
+    <span class="progress-count" id="progress-count">— / —</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
+  </div>
+</div>
+
+<!-- Overdue -->
+<section class="section" id="overdue-section" style="display:none">
+  <h3 class="section-title" id="overdue-title">En retard</h3>
+  <div class="card" id="overdue-list"></div>
+</section>
+
+<!-- Today -->
+<section class="section" id="today-section" style="display:none">
+  <h3 class="section-title" id="today-title">À faire aujourd'hui</h3>
+  <div class="card" id="today-list"></div>
+</section>
+
+<!-- Tomorrow teaser -->
+<section class="section" id="tomorrow-section" style="display:none">
+  <h3 class="section-title">📅 Demain</h3>
+  <a href="/taches" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:10px 14px">
+    <span id="tomorrow-text" style="flex:1;min-width:0;font-size:0.8125rem;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    <span style="flex-shrink:0;color:var(--text-muted);font-size:0.75rem;white-space:nowrap">→</span>
+  </a>
+</section>
+
+<!-- Requests -->
+<section class="section" id="requests-section" style="display:none">
+  <h3 class="section-title" id="requests-title">Demandes</h3>
+  <div id="requests-list"></div>
+</section>
+
+<!-- Balance -->
+<section class="section" id="balance-section">
+  <h3 class="section-title">Balance — 7 jours</h3>
+  <div class="card" id="balance-effort"></div>
+  <div class="card mt-12" id="balance-expenses"></div>
+</section>
+
+<!-- Theoretical balance -->
+<section class="section" id="theoretical-section">
+  <h3 class="section-title">Répartition théorique (annualisée)</h3>
+  <div class="card" id="balance-theoretical"></div>
+</section>
+
+<!-- Done recently -->
+<section class="section" id="recent-section" style="display:none">
+  <h3 class="section-title">Fait récemment</h3>
+  <div class="card" id="recent-list"></div>
+</section>
+
+<!-- Add task modal -->
+<div id="add-task-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('add-task-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Nouvelle tâche</h2>
+    <form id="add-task-form" onsubmit="IndexPage.submitNewTask(event)">
+      <div class="form-group">
+        <label class="form-label">Nom</label>
+        <input class="form-input" type="text" name="name" required placeholder="Passer l'aspirateur...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Catégorie</label>
+        <select class="form-input" name="category">
+          <option value="Cuisine & Repas">🍳 Cuisine & Repas</option>
+          <option value="Ménage" selected>🧹 Ménage</option>
+          <option value="Chambre & Linge de maison">🛏️ Chambre & Linge de maison</option>
+          <option value="Salle de bain">🛁 Salle de bain</option>
+          <option value="Linge">🧺 Linge</option>
+          <option value="Chat">🐱 Chat</option>
+          <option value="Courses & Achats">🛒 Courses & Achats</option>
+          <option value="Administratif & Organisation">📄 Administratif & Organisation</option>
+          <option value="Entretien">🔧 Entretien</option>
+          <option value="Charge mentale">🧠 Charge mentale</option>
+          <option value="Autre">📋 Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Assigné à</label>
+        <select class="form-input" name="assigned_to">
+          <option value="damien">Damien</option>
+          <option value="lucie">Lucie</option>
+          <option value="together">Ensemble</option>
+          <option value="alternate">En alternance</option>
+          <option value="anyone">N'importe qui</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fréquence (jours)</label>
+        <input class="form-input" type="number" name="frequency_days" min="1" placeholder="7">
+        <label class="form-check mt-8"><input type="checkbox" name="one_off" onchange="this.form.frequency_days.disabled = this.checked"> Ponctuelle (une seule fois)</label>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Durée estimée (min)</label>
+        <input class="form-input" type="number" name="estimated_minutes" min="1" value="15">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Première échéance</label>
+        <input class="form-input" type="date" name="first_due_date">
+      </div>
+      <div class="modal-actions mt-16">
+        <button type="button" class="btn btn-secondary" onclick="App.closeModal('add-task-modal')">Annuler</button>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Bonus points -->
+<section class="section" id="bonus-points-section" style="display:none">
+  <h3 class="section-title">💎 Bonus</h3>
+  <a href="/recompenses" class="card" style="text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;padding:16px">
+    <div>
+      <div style="font-size:1.25rem;font-weight:700;color:var(--primary)">💎 <span id="index-gem-count">0</span> points</div>
+      <div id="index-gem-pending" style="font-size:0.8125rem;color:var(--text-muted);margin-top:2px"></div>
+    </div>
+    <span style="color:var(--text-muted);font-size:0.875rem">Voir →</span>
+  </a>
+</section>
+
+<!-- Weekly retro -->
+<div class="section mt-24">
+  <h3 class="section-title">📊 Cette semaine</h3>
+  <div id="retro-card" class="card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div>
+        <div id="retro-total" style="font-size:1.5rem;font-weight:700;color:var(--primary)">—</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">tâches faites</div>
+      </div>
+      <div>
+        <div id="retro-minutes" style="font-size:1.5rem;font-weight:700;color:var(--primary)">—</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">minutes</div>
+      </div>
+      <div>
+        <div id="retro-balance" style="font-size:0.875rem;font-weight:600"></div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">répartition</div>
+      </div>
+      <div>
+        <div id="retro-expenses" style="font-size:0.875rem;font-weight:600"></div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">dépensé</div>
+      </div>
+    </div>
+  </div>
+</div>

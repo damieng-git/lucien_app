@@ -1,0 +1,141 @@
+<div class="page-header">
+  <h1 class="page-title">💎 Récompenses</h1>
+</div>
+
+<!-- Points scoreboard -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+  <div class="card" id="points-card-damien" style="text-align:center;padding:16px">
+    <div class="avatar" style="margin:0 auto 8px;width:40px;height:40px;font-size:1rem">D</div>
+    <div style="font-size:1.5rem;font-weight:700;color:var(--primary)">💎 <span id="points-damien">—</span></div>
+    <div style="font-size:0.8125rem;color:var(--text-muted)">Damien</div>
+  </div>
+  <div class="card" id="points-card-lucie" style="text-align:center;padding:16px">
+    <div class="avatar lucie" style="margin:0 auto 8px;width:40px;height:40px;font-size:1rem">L</div>
+    <div style="font-size:1.5rem;font-weight:700;color:var(--primary)">💎 <span id="points-lucie">—</span></div>
+    <div style="font-size:0.8125rem;color:var(--text-muted)">Lucie</div>
+  </div>
+</div>
+
+<!-- Action buttons -->
+<div style="display:flex;gap:10px;margin-bottom:24px">
+  <button class="btn btn-primary btn-block" onclick="RecompensesPage.openGiveModal()">✨ Donner des points</button>
+  <button class="btn btn-secondary btn-block" onclick="RecompensesPage.openNudgeModal()">💬 Signaler un bonus</button>
+</div>
+
+<!-- Nudges pending -->
+<section class="section" id="nudges-section" style="display:none">
+  <h3 class="section-title">💬 Suggestions de bonus</h3>
+  <div id="nudges-list"></div>
+</section>
+
+<!-- Pending redemptions -->
+<section class="section" id="pending-section" style="display:none">
+  <h3 class="section-title">📬 En attente</h3>
+  <div id="pending-list"></div>
+</section>
+
+<!-- Rewards catalog -->
+<section class="section">
+  <div class="flex items-center justify-between mb-8">
+    <h3 class="section-title" style="margin-bottom:0">🎁 Catalogue</h3>
+    <button class="btn btn-ghost btn-sm" onclick="RecompensesPage.openRewardModal(null)">+ Ajouter</button>
+  </div>
+  <div class="quick-grid" id="rewards-grid"></div>
+</section>
+
+<!-- History -->
+<section class="section">
+  <h3 class="section-title">📜 Historique</h3>
+  <div class="card" id="history-list">
+    <div style="padding:16px;color:var(--text-muted)">Chargement...</div>
+  </div>
+</section>
+
+<!-- Give points modal -->
+<div id="give-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('give-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="give-modal-title">Donner des points</h2>
+    <div class="form-group">
+      <label class="form-label">Qu'a fait l'autre ?</label>
+      <input type="text" class="form-input" id="give-description" placeholder="A réparé l'étagère, fait les courses...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Combien de points ?</label>
+      <div class="flex gap-8" style="flex-wrap:wrap;margin-bottom:8px">
+        <button type="button" class="chip give-preset" onclick="RecompensesPage.setGivePoints(5)">5</button>
+        <button type="button" class="chip give-preset" onclick="RecompensesPage.setGivePoints(15)">15</button>
+        <button type="button" class="chip give-preset" onclick="RecompensesPage.setGivePoints(30)">30</button>
+        <button type="button" class="chip give-preset" onclick="RecompensesPage.setGivePoints(50)">50</button>
+        <button type="button" class="chip give-preset" onclick="RecompensesPage.setGivePoints(100)">100</button>
+      </div>
+      <input type="number" class="form-input" id="give-points" min="1" max="500" placeholder="Ou montant personnalisé">
+    </div>
+    <div id="give-nudge-info" style="display:none;padding:10px 12px;background:var(--bg-warm);border-radius:var(--radius-sm);font-size:0.8125rem;color:var(--text-secondary);margin-bottom:12px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('give-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="RecompensesPage.submitGive()">Donner 💎</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nudge modal -->
+<div id="nudge-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('nudge-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Signaler un bonus</h2>
+    <div class="form-group">
+      <label class="form-label">Qu'as-tu fait ?</label>
+      <input type="text" class="form-input" id="nudge-description" placeholder="Réparé la fuite, organisé un truc...">
+    </div>
+    <p style="font-size:0.8125rem;color:var(--text-muted);margin-bottom:12px">L'autre personne verra ta suggestion et pourra te donner des points.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('nudge-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="RecompensesPage.submitNudge()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Redeem confirmation modal -->
+<div id="redeem-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('redeem-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Utiliser une récompense</h2>
+    <div style="text-align:center;margin-bottom:16px">
+      <div id="redeem-icon" style="font-size:3rem;margin-bottom:8px"></div>
+      <div id="redeem-name" style="font-weight:700;font-size:1.125rem"></div>
+      <div id="redeem-cost" style="font-size:0.875rem;color:var(--text-muted);margin-top:4px"></div>
+    </div>
+    <div id="redeem-balance-info" style="text-align:center;font-size:0.875rem;margin-bottom:16px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('redeem-modal')">Annuler</button>
+      <button class="btn btn-primary" id="redeem-confirm-btn" onclick="RecompensesPage.confirmRedeem()">Utiliser</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/edit reward modal -->
+<div id="reward-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('reward-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="reward-modal-title">Ajouter une récompense</h2>
+    <div class="form-group">
+      <label class="form-label">Nom</label>
+      <input type="text" class="form-input" id="reward-name" placeholder="Massage, choix du film...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Icône</label>
+        <input type="text" class="form-input" id="reward-icon" value="🎁" style="width:60px;text-align:center;font-size:1.5rem">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Coût (points)</label>
+        <input type="number" class="form-input" id="reward-cost" min="1" value="30">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('reward-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="RecompensesPage.saveReward()">Enregistrer</button>
+    </div>
+  </div>
+</div>

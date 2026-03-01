@@ -1,0 +1,7 @@
+node_modules/
+data/household.db
+data/household.db-wal
+data/household.db-shm
+backups/
+.env
+.DS_Store

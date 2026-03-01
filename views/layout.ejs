@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7">
+  <title>le lutin — <%= title %></title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Profile picker -->
+  <div id="profile-picker" class="profile-picker">
+    <h2 class="profile-picker-title">Qui es-tu ?</h2>
+    <div class="profile-picker-options">
+      <div class="profile-picker-option" onclick="App.selectUser('damien')">
+        <div class="avatar avatar-xl">D</div>
+        <span>Damien</span>
+      </div>
+      <div class="profile-picker-option" onclick="App.selectUser('lucie')">
+        <div class="avatar avatar-xl lucie">L</div>
+        <span>Lucie</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="flex items-center gap-8">
+      <button class="burger-btn" onclick="App.toggleAdminMenu()" aria-label="Menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+      <span class="header-title">le lutin</span>
+    </div>
+    <div class="flex items-center gap-8">
+      <a href="/recompenses" id="header-gems" class="points-badge" style="display:none;text-decoration:none">💎 <span id="header-gems-count">0</span></a>
+      <div class="header-user" onclick="App.switchUser()">
+        <span id="header-user-name" class="header-user-name"></span>
+        <div id="header-user-avatar" class="avatar">D</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div id="search-overlay" class="search-overlay" onclick="if(event.target===this)App.closeSearch()">
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="search-input" placeholder="Rechercher..." oninput="App.doSearch(this.value)" autocomplete="off">
+        <kbd class="search-kbd">Esc</kbd>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Admin side menu -->
+  <div class="admin-overlay" id="admin-overlay" onclick="App.closeAdminMenu()"></div>
+  <aside class="admin-menu" id="admin-menu">
+    <div class="admin-menu-header">
+      <span style="font-weight:700;font-size:1rem;color:var(--text)">Menu</span>
+      <button class="btn btn-ghost btn-sm" onclick="App.closeAdminMenu()" aria-label="Fermer">✕</button>
+    </div>
+    <nav class="admin-menu-links">
+      <a href="/" class="admin-menu-link<%= page === 'index' ? ' active' : '' %>"><span>🏠</span>Accueil</a>
+      <a href="/calendrier" class="admin-menu-link<%= page === 'calendrier' ? ' active' : '' %>"><span>📅</span>Calendrier</a>
+      <a href="/taches" class="admin-menu-link<%= page === 'log' ? ' active' : '' %>"><span>📋</span>Tâches</a>
+      <a href="/depenses" class="admin-menu-link<%= page === 'expenses' ? ' active' : '' %>"><span>💰</span>Dépenses</a>
+      <a href="/listes" class="admin-menu-link<%= page === 'listes' ? ' active' : '' %>"><span>📝</span>Listes</a>
+      <a href="/paiements" class="admin-menu-link<%= page === 'paiements' ? ' active' : '' %>"><span>💳</span>Paiements</a>
+      <a href="/recompenses" class="admin-menu-link<%= page === 'recompenses' ? ' active' : '' %>"><span>💎</span>Bonus</a>
+      <div class="admin-menu-divider"></div>
+      <a href="/contacts" class="admin-menu-link<%= page === 'contacts' ? ' active' : '' %>"><span>👥</span>Contacts</a>
+      <a href="/repas" class="admin-menu-link<%= page === 'repas' ? ' active' : '' %>"><span>🍽️</span>Repas</a>
+      <a href="/projets" class="admin-menu-link<%= page === 'projets' ? ' active' : '' %>"><span>📌</span>Projets</a>
+      <a href="/chat" class="admin-menu-link<%= page === 'chat' ? ' active' : '' %>"><span>🐱</span>Suivi chat</a>
+      <a href="/historique" class="admin-menu-link<%= page === 'history' ? ' active' : '' %>"><span>🕐</span>Historique</a>
+      <a href="/gerer" class="admin-menu-link<%= page === 'tasks' ? ' active' : '' %>"><span>⚙️</span>Gérer les tâches</a>
+      <div class="admin-menu-divider"></div>
+      <button class="admin-menu-link" onclick="App.toggleTheme()" style="border:none;cursor:pointer;background:none;font:inherit"><span>🌙</span>Changer le thème</button>
+    </nav>
+  </aside>
+
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <a href="/" class="top-nav-link<%= page === 'index' ? ' active' : '' %>"><span class="top-nav-icon">🏠</span>Accueil</a>
+    <a href="/calendrier" class="top-nav-link<%= page === 'calendrier' ? ' active' : '' %>"><span class="top-nav-icon">📅</span>Calendrier</a>
+    <a href="/taches" class="top-nav-link<%= page === 'log' ? ' active' : '' %>" id="nav-taches"><span class="top-nav-icon">📋</span>Tâches</a>
+    <a href="/depenses" class="top-nav-link<%= page === 'expenses' ? ' active' : '' %>"><span class="top-nav-icon">💰</span>Dépenses</a>
+    <a href="/listes" class="top-nav-link<%= page === 'listes' ? ' active' : '' %>"><span class="top-nav-icon">📝</span>Listes</a>
+    <a href="/paiements" class="top-nav-link<%= page === 'paiements' ? ' active' : '' %>"><span class="top-nav-icon">💳</span>Paiements</a>
+    <a href="/recompenses" class="top-nav-link<%= page === 'recompenses' ? ' active' : '' %>"><span class="top-nav-icon">💎</span>Bonus</a>
+  </nav>
+
+  <main class="page">
+    <%- content %>
+  </main>
+
+  <!-- Reschedule modal -->
+  <div id="reschedule-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('reschedule-modal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title">Reporter</h2>
+      <p id="reschedule-task-name" style="font-weight:600;margin-bottom:16px;color:var(--text-secondary)"></p>
+      <div class="reschedule-options">
+        <button class="reschedule-option" onclick="App.confirmReschedule('demain')">
+          <span class="reschedule-option-icon">📅</span>
+          <span class="reschedule-option-label">Demain</span>
+        </button>
+        <button class="reschedule-option" onclick="App.confirmReschedule('dans 2 jours')">
+          <span class="reschedule-option-icon">📅</span>
+          <span class="reschedule-option-label">Dans 2 jours</span>
+        </button>
+        <button class="reschedule-option" onclick="App.confirmReschedule('ce week-end')">
+          <span class="reschedule-option-icon">🗓️</span>
+          <span class="reschedule-option-label">Ce week-end</span>
+        </button>
+        <button class="reschedule-option" onclick="App.confirmReschedule('semaine prochaine')">
+          <span class="reschedule-option-icon">➡️</span>
+          <span class="reschedule-option-label">Semaine prochaine</span>
+        </button>
+        <div class="reschedule-divider">ou</div>
+        <button class="reschedule-option" style="position:relative" onclick="document.getElementById('reschedule-date').showPicker()">
+          <span class="reschedule-option-icon">✏️</span>
+          <span class="reschedule-option-label">Choisir une date</span>
+          <input type="date" id="reschedule-date" style="position:absolute;opacity:0;width:0;height:0" onchange="App.confirmReschedule(new Date(this.value).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}), this.value)">
+        </button>
+      </div>
+      <div class="modal-actions mt-16">
+        <button class="btn btn-secondary btn-block" onclick="App.closeModal('reschedule-modal')">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js?v=<%= Date.now() %>"></script>
+  <% if (typeof pageScript !== 'undefined' && pageScript) { %>
+  <script src="/js/<%= pageScript %>.js?v=<%= Date.now() %>"></script>
+  <% } %>
+
+</body>
+</html>

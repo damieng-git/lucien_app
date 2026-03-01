@@ -1,0 +1,208 @@
+<div class="page-header">
+  <h1 class="page-title">📅 Calendrier</h1>
+  <button class="btn btn-primary btn-sm" onclick="CalPage.openAddModal()">+ Ajouter</button>
+</div>
+
+<div class="calendar">
+  <div class="calendar-header">
+    <span class="calendar-month" id="cal-month"></span>
+    <div class="calendar-nav">
+      <button type="button" class="calendar-nav-btn" id="cal-prev" aria-label="Mois précédent">‹</button>
+      <button type="button" class="calendar-nav-btn" id="cal-next" aria-label="Mois suivant">›</button>
+    </div>
+  </div>
+  <div class="calendar-weekdays">
+    <div class="calendar-weekday">Lun</div>
+    <div class="calendar-weekday">Mar</div>
+    <div class="calendar-weekday">Mer</div>
+    <div class="calendar-weekday">Jeu</div>
+    <div class="calendar-weekday">Ven</div>
+    <div class="calendar-weekday">Sam</div>
+    <div class="calendar-weekday">Dim</div>
+  </div>
+  <div class="calendar-days" id="cal-days"></div>
+</div>
+
+<div class="day-detail" id="day-detail" style="display:none">
+  <h2 class="day-detail-header" id="day-detail-header"></h2>
+  <div class="card" id="day-detail-list"></div>
+</div>
+
+<!-- Add event/expense/birthday modal -->
+<div id="calendar-add-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('calendar-add-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Ajouter au calendrier</h2>
+
+    <div class="form-group">
+      <label class="form-label">Type</label>
+      <div class="form-radio-group">
+        <label class="form-radio">
+          <input type="radio" name="cal-type" value="event" checked>
+          📅 Événement
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="cal-type" value="reminder">
+          🔔 Rappel
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="cal-type" value="trip">
+          ✈️ Voyage
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="cal-type" value="birthday">
+          🎂 Anniversaire
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="cal-type" value="expense">
+          💰 Dépense
+        </label>
+      </div>
+    </div>
+
+    <!-- Standard fields (event/reminder/trip) -->
+    <div id="cal-standard-fields">
+      <div class="form-group">
+        <label class="form-label">Titre</label>
+        <input type="text" class="form-input" id="cal-title" placeholder="Dîner chez les parents, Famileo...">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date début</label>
+          <input type="date" class="form-input" id="cal-start-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date fin</label>
+          <input type="date" class="form-input" id="cal-end-date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Heure</label>
+        <input type="time" class="form-input" id="cal-time">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Participants</label>
+        <div class="form-radio-group">
+          <label class="form-radio">
+            <input type="radio" name="cal-participants" value="both" checked>
+            Les deux
+          </label>
+          <label class="form-radio">
+            <input type="radio" name="cal-participants" value="damien">
+            Damien
+          </label>
+          <label class="form-radio">
+            <input type="radio" name="cal-participants" value="lucie">
+            Lucie
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Récurrence</label>
+        <select class="form-select" id="cal-recurrence">
+          <option value="none">Aucune</option>
+          <option value="weekly">Hebdomadaire</option>
+          <option value="monthly">Mensuelle</option>
+          <option value="yearly">Annuelle</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Lieu</label>
+        <input type="text" class="form-input" id="cal-location" placeholder="Optionnel">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="cal-notes" placeholder="Optionnel"></textarea>
+      </div>
+    </div>
+
+    <!-- Birthday fields -->
+    <div id="cal-birthday-fields" class="hidden">
+      <div class="form-group">
+        <label class="form-label">Nom de la personne</label>
+        <input type="text" class="form-input" id="cal-bday-name" placeholder="Maman, Papa, Marie...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date de naissance</label>
+        <input type="date" class="form-input" id="cal-bday-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Relation</label>
+        <input type="text" class="form-input" id="cal-bday-relation" placeholder="Famille, Ami, Collègue...">
+      </div>
+    </div>
+
+    <!-- Expense fields -->
+    <div id="cal-expense-fields" class="hidden">
+      <div class="form-group">
+        <label class="form-label">Titre</label>
+        <input type="text" class="form-input" id="cal-expense-title" placeholder="Loyer, assurance...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-input" id="cal-expense-date">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Montant</label>
+          <div class="flex items-center gap-8">
+            <input type="number" class="form-input" id="cal-amount" placeholder="0.00" min="0" step="0.01">
+            <span style="color:var(--text-muted);font-size:0.875rem">€</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <select class="form-select" id="cal-expense-category">
+            <option>Courses</option>
+            <option>Maison</option>
+            <option>Chat</option>
+            <option>Abonnements</option>
+            <option>Loyer & charges</option>
+            <option>Santé</option>
+            <option>Transport</option>
+            <option>Restaurant</option>
+            <option>Loisirs</option>
+            <option>Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payé par</label>
+        <div class="form-radio-group">
+          <label class="form-radio">
+            <input type="radio" name="cal-paidby" value="damien" checked>
+            Damien
+          </label>
+          <label class="form-radio">
+            <input type="radio" name="cal-paidby" value="lucie">
+            Lucie
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Partage</label>
+        <div class="form-radio-group">
+          <label class="form-radio">
+            <input type="radio" name="cal-split" value="0" checked>
+            100% payeur
+          </label>
+          <label class="form-radio">
+            <input type="radio" name="cal-split" value="0.5">
+            50/50
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('calendar-add-modal')">Annuler</button>
+      <button class="btn btn-primary" id="cal-save-btn">Enregistrer</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,220 @@
+<div class="page-header">
+  <h1 class="page-title">💰 Dépenses</h1>
+  <button class="btn btn-primary btn-sm" onclick="App.openModal('expense-modal')">+ Ajouter</button>
+</div>
+
+<!-- Prochains paiements -->
+<section class="section">
+  <h3 class="section-title">Prochains paiements</h3>
+  <div class="card">
+    <div class="expense-item">
+      <div class="expense-icon">🏠</div>
+      <div class="expense-info">
+        <div class="expense-desc">Loyer</div>
+        <div class="expense-meta">
+          <span>Damien</span>
+          <span>·</span>
+          <span>1er mars</span>
+          <span>·</span>
+          <span class="badge badge-split">50/50</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">950 €</div>
+      </div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon">📱</div>
+      <div class="expense-info">
+        <div class="expense-desc">Netflix</div>
+        <div class="expense-meta">
+          <span>Damien</span>
+          <span>·</span>
+          <span>15 mars</span>
+          <span>·</span>
+          <span class="badge badge-split">50/50</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">15,49 €</div>
+      </div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon">🏦</div>
+      <div class="expense-info">
+        <div class="expense-desc">Compte joint</div>
+        <div class="expense-meta">
+          <span>Chacun</span>
+          <span>·</span>
+          <span>1er mars</span>
+          <span>·</span>
+          <span class="badge badge-split">50/50</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">500 €</div>
+      </div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon">📦</div>
+      <div class="expense-info">
+        <div class="expense-desc">Assurance habitation</div>
+        <div class="expense-meta">
+          <span>Lucie</span>
+          <span>·</span>
+          <span>5 mars</span>
+          <span>·</span>
+          <span class="badge badge-split">50/50</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">28 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Summary -->
+<section class="section">
+  <div class="summary-box">
+    <div class="summary-box-title">Février 2026</div>
+    <div class="summary-row">
+      <span>Damien a payé</span>
+      <span>340 €</span>
+    </div>
+    <div class="summary-row">
+      <span>Lucie a payé</span>
+      <span>470 €</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-row">
+      <span>Après partages</span>
+      <span>D: 355 € · L: 455 €</span>
+    </div>
+    <div class="summary-highlight mt-4">
+      Damien doit 15 € à Lucie
+    </div>
+  </div>
+</section>
+
+<!-- Expense list (recent expenses) -->
+<section class="section">
+  <h3 class="section-title">Dépenses récentes</h3>
+  <div class="card" id="expense-list">
+    <div class="expense-item">
+      <div class="expense-icon">🛒</div>
+      <div class="expense-info">
+        <div class="expense-desc">Monoprix — courses de la semaine</div>
+        <div class="expense-meta">
+          <span>Lucie</span>
+          <span>·</span>
+          <span>Courses</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">92,50 €</div>
+      </div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon">🐱</div>
+      <div class="expense-info">
+        <div class="expense-desc">Croquettes + litière</div>
+        <div class="expense-meta">
+          <span>Damien</span>
+          <span>·</span>
+          <span>Chat</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">34,90 €</div>
+      </div>
+    </div>
+    <div class="expense-item">
+      <div class="expense-icon">🍽️</div>
+      <div class="expense-info">
+        <div class="expense-desc">Dîner chez Marco</div>
+        <div class="expense-meta">
+          <span>Damien</span>
+          <span>·</span>
+          <span>Restaurant</span>
+          <span>·</span>
+          <span class="badge badge-split">50/50</span>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="expense-amount">65 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Add expense modal -->
+<div id="expense-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('expense-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Ajouter une dépense</h2>
+
+    <div class="form-group">
+      <label class="form-label">Payé par</label>
+      <div class="form-radio-group">
+        <label class="form-radio">
+          <input type="radio" name="expense-person" value="damien" checked>
+          Damien
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="expense-person" value="lucie">
+          Lucie
+        </label>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Montant</label>
+        <div class="flex items-center gap-8">
+          <input type="number" class="form-input" id="expense-amount" placeholder="0.00" min="0" step="0.01">
+          <span style="color:var(--text-muted);font-size:0.875rem">€</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Catégorie</label>
+        <select class="form-select" id="expense-category">
+          <option>Courses</option>
+          <option>Maison</option>
+          <option>Chat</option>
+          <option>Abonnements</option>
+          <option>Loyer & charges</option>
+          <option>Santé</option>
+          <option>Transport</option>
+          <option>Restaurant</option>
+          <option>Loisirs</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input type="text" class="form-input" id="expense-desc" placeholder="Courses Monoprix, Netflix...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Partage</label>
+      <div class="form-radio-group">
+        <label class="form-radio">
+          <input type="radio" name="expense-split" value="0" checked>
+          100% payeur
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="expense-split" value="0.5">
+          50/50
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('expense-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="App.closeModal('expense-modal');App.showToast('Dépense ajoutée ✓')">Enregistrer</button>
+    </div>
+  </div>
+</div>

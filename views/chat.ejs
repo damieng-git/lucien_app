@@ -1,0 +1,57 @@
+<div class="page-header">
+  <h1 class="page-title">🐱 Suivi chat</h1>
+  <button class="btn btn-primary btn-sm" onclick="ChatPage.openModal(null)">+ Ajouter</button>
+</div>
+
+<!-- Filter chips -->
+<div class="chips-scroll mb-16">
+  <span class="chip active" data-filter="all" onclick="ChatPage.setFilter('all',this)">Tout</span>
+  <span class="chip" data-filter="weight" onclick="ChatPage.setFilter('weight',this)">⚖️ Poids</span>
+  <span class="chip" data-filter="vet" onclick="ChatPage.setFilter('vet',this)">🏥 Véto</span>
+  <span class="chip" data-filter="vaccine" onclick="ChatPage.setFilter('vaccine',this)">💉 Vaccins</span>
+  <span class="chip" data-filter="medication" onclick="ChatPage.setFilter('medication',this)">💊 Médicaments</span>
+  <span class="chip" data-filter="note" onclick="ChatPage.setFilter('note',this)">📝 Notes</span>
+</div>
+
+<!-- Next due reminder -->
+<div id="chat-next-due" class="card card-highlight mb-16" style="display:none"></div>
+
+<div id="chat-records"></div>
+
+<!-- Add record modal -->
+<div id="chat-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('chat-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Nouvel enregistrement</h2>
+    <div class="form-group">
+      <label class="form-label">Type</label>
+      <select class="form-select" id="chat-type">
+        <option value="weight">⚖️ Poids</option>
+        <option value="vet">🏥 Visite véto</option>
+        <option value="vaccine">💉 Vaccin</option>
+        <option value="medication">💊 Médicament</option>
+        <option value="note">📝 Note</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="chat-date">
+    </div>
+    <div class="form-group" id="chat-value-group">
+      <label class="form-label" id="chat-value-label">Valeur</label>
+      <input type="text" class="form-input" id="chat-value" placeholder="4.2 kg">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <textarea class="form-textarea" id="chat-notes" placeholder="Détails..."></textarea>
+    </div>
+    <div class="form-group" id="chat-next-group">
+      <label class="form-label">Prochain RDV / rappel</label>
+      <input type="date" class="form-input" id="chat-next-due-input">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('chat-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="ChatPage.save()">Enregistrer</button>
+    </div>
+  </div>
+</div>

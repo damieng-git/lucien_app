@@ -1,0 +1,34 @@
+<div class="page-header">
+  <h1 class="page-title">📌 Projets</h1>
+  <button class="btn btn-primary btn-sm" onclick="ProjetsPage.openModal(null)">+ Nouveau</button>
+</div>
+
+<div id="projects-list"></div>
+
+<!-- Project modal -->
+<div id="project-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('project-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="project-modal-title">Nouveau projet</h2>
+    <div class="form-group">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-input" id="project-title" placeholder="Déménagement, Rénovation SdB...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Icône</label>
+      <input type="text" class="form-input" id="project-icon" placeholder="📌" maxlength="2">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" id="project-desc"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date limite</label>
+      <input type="date" class="form-input" id="project-due">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('project-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="ProjetsPage.save()">Enregistrer</button>
+    </div>
+  </div>
+</div>

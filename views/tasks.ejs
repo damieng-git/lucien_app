@@ -1,0 +1,160 @@
+<div class="page-header">
+  <h1 class="page-title">⚙️ Gérer les tâches</h1>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn btn-ghost btn-sm view-toggle-btn" id="view-toggle" onclick="TasksPage.toggleView()" title="Vue tableau">☰</button>
+    <button class="btn btn-primary btn-sm" onclick="TasksPage.openModal(null)">+ Ajouter</button>
+  </div>
+</div>
+
+<!-- Fairness gauge -->
+<div id="fairness-gauge" class="card mb-16" style="padding:12px 16px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <span style="font-size:0.8125rem;font-weight:600;color:var(--text-secondary)">⚖️ Équité annuelle</span>
+    <span id="fairness-diff" style="font-size:0.75rem;color:var(--text-muted)"></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:0.75rem;font-weight:600;min-width:28px">D</span>
+    <div class="balance-bar-bg" style="flex:1;height:8px">
+      <div id="fairness-bar-d" class="balance-bar-fill damien" style="width:50%"></div>
+      <div id="fairness-bar-l" class="balance-bar-fill lucie" style="width:50%"></div>
+    </div>
+    <span style="font-size:0.75rem;font-weight:600;min-width:28px;text-align:right">L</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:4px">
+    <span id="fairness-d-hours" style="font-size:0.75rem;color:var(--text-muted)"></span>
+    <span id="fairness-l-hours" style="font-size:0.75rem;color:var(--text-muted)"></span>
+  </div>
+</div>
+
+<!-- Category distribution pies -->
+<div id="category-pies" class="cat-pies-scroll" style="display:none"></div>
+
+<div style="margin-bottom:12px">
+  <input type="text" class="form-input" id="task-search" placeholder="🔍 Rechercher une tâche..." oninput="TasksPage.onSearch(this.value)">
+</div>
+
+<div class="chips-scroll" id="task-category-chips">
+  <span class="chip active" data-category="all">🏠 Tout</span>
+  <span class="chip" data-category="Cuisine & Repas">🍳 Cuisine</span>
+  <span class="chip" data-category="Ménage">🧹 Ménage</span>
+  <span class="chip" data-category="Salle de bain">🛁 SdB</span>
+  <span class="chip" data-category="Linge">🧺 Linge</span>
+  <span class="chip" data-category="Chambre & Linge de maison">🛏️ Chambre</span>
+  <span class="chip" data-category="Chat">🐱 Chat</span>
+  <span class="chip" data-category="Courses & Achats">🛒 Courses</span>
+  <span class="chip" data-category="Administratif & Organisation">📄 Admin</span>
+  <span class="chip" data-category="Entretien">🔧 Entretien</span>
+  <span class="chip" data-category="Charge mentale">🧠 Charge mentale</span>
+  <span class="chip" data-category="Autre">📋 Autre</span>
+</div>
+
+<div id="tasks-list"></div>
+<div id="tasks-table-wrap" style="display:none;overflow-x:auto"></div>
+
+<!-- Task edit modal -->
+<div id="task-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('task-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="task-modal-title">Modifier la tâche</h2>
+
+    <div class="form-group">
+      <label class="form-label">Nom</label>
+      <input type="text" class="form-input" id="task-name" placeholder="Cuisiner un repas, Passer l'aspirateur...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" id="task-category">
+        <option>Cuisine & Repas</option>
+        <option>Ménage</option>
+        <option>Chambre & Linge de maison</option>
+        <option>Salle de bain</option>
+        <option>Linge</option>
+        <option>Chat</option>
+        <option>Courses & Achats</option>
+        <option>Administratif & Organisation</option>
+        <option>Entretien</option>
+        <option>Charge mentale</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Fréquence</label>
+        <div class="flex items-center gap-8">
+          <input type="number" class="form-input" id="task-frequency" value="1" min="1" max="365" style="width:60px">
+          <select class="form-select" id="task-freq-unit" style="width:auto;min-width:100px">
+            <option value="days">jour(s)</option>
+            <option value="weeks" selected>semaine(s)</option>
+            <option value="months">mois</option>
+            <option value="quarters">trimestre(s)</option>
+            <option value="years">an(s)</option>
+          </select>
+        </div>
+        <label class="form-check mt-8">
+          <input type="checkbox" id="task-one-off">
+          Ponctuelle (une seule fois)
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Première échéance</label>
+        <input type="date" class="form-input" id="task-first-due" style="width:auto">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">La tâche sera due à cette date, puis se répétera automatiquement.</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Temps estimé</label>
+        <div class="flex items-center gap-8">
+          <input type="number" class="form-input" id="task-time" value="15" min="1" max="480" style="width:70px">
+          <span style="color:var(--text-muted);font-size:0.875rem">min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Attribution</label>
+      <div class="form-radio-group">
+        <label class="form-radio">
+          <input type="radio" name="task-assign" value="damien">
+          Damien
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="task-assign" value="lucie">
+          Lucie
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="task-assign" value="alternate" checked>
+          Chacun son tour
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="task-assign" value="anyone">
+          N'importe qui
+        </label>
+        <label class="form-radio">
+          <input type="radio" name="task-assign" value="together">
+          Ensemble
+        </label>
+      </div>
+      <div id="alternate-first-group" style="display:none;margin-top:10px;padding:10px 12px;background:var(--bg-warm);border-radius:var(--radius-sm)">
+        <label class="form-label" style="margin-bottom:6px;font-size:0.8125rem">Qui commence ?</label>
+        <div class="flex items-center gap-12">
+          <label class="form-radio" style="font-size:0.875rem">
+            <input type="radio" name="alternate-first" value="damien" checked>
+            Damien
+          </label>
+          <label class="form-radio" style="font-size:0.875rem">
+            <input type="radio" name="alternate-first" value="lucie">
+            Lucie
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('task-modal')">Annuler</button>
+      <button class="btn btn-primary" id="task-save-btn">Enregistrer</button>
+    </div>
+  </div>
+</div>

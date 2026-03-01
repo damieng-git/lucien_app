@@ -1,0 +1,220 @@
+/* ─────────────────────────────────────
+   Calendar
+   ───────────────────────────────────── */
+
+.calendar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.calendar-month {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.calendar-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all 0.15s var(--ease);
+}
+
+.calendar-nav-btn:hover {
+  background: var(--bg-warm);
+  color: var(--text);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 0;
+}
+
+.calendar-days {
+  padding: 4px 0 8px;
+}
+
+/* ─────────────────────────────────────
+   Week row (contains day numbers + bar rows)
+   ───────────────────────────────────── */
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 8px;
+}
+
+/* Day number cell */
+.cal-day-num {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 0 2px;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: background 0.15s var(--ease);
+}
+
+.cal-day-num:hover {
+  background: var(--bg-warm);
+}
+
+.cal-day-num.today {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .cal-day-num.today {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cal-day-num.other-month {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+/* ─────────────────────────────────────
+   Bar row (spans full week grid)
+   ───────────────────────────────────── */
+
+.cal-bar-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-column: 1 / -1;
+  gap: 0;
+  min-height: 16px;
+}
+
+.cal-bar {
+  height: 16px;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 0 4px;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  margin: 1px 0;
+}
+
+/* Rounded corners only on event start/end, not mid-continuation */
+.cal-bar.round-l {
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+  margin-left: 2px;
+}
+
+.cal-bar.round-r {
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  margin-right: 2px;
+}
+
+.cal-bar-spacer {
+  height: 16px;
+}
+
+/* Bar colors */
+.bar-event { background: var(--primary); }
+.bar-reminder { background: #8B5CF6; }
+.bar-trip { background: var(--primary); }
+.bar-birthday { background: #EC4899; }
+.bar-payment { background: #F59E0B; }
+.bar-task { background: #3B82F6; }
+.bar-overdue { background: var(--danger); }
+
+/* ─────────────────────────────────────
+   Day detail (tasks for selected day)
+   ───────────────────────────────────── */
+
+.day-detail {
+  margin-top: 16px;
+}
+
+.day-detail-header {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+  letter-spacing: -0.01em;
+}
+
+.day-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.day-task:last-child {
+  border-bottom: none;
+}
+
+.day-task-status {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.day-task-status.overdue { background: var(--danger); }
+.day-task-status.due { background: var(--warning); }
+.day-task-status.upcoming { background: var(--primary-light); }
+.day-task-status.done { background: var(--success); }
+
+.day-task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-task-name {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.day-task-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}

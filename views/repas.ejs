@@ -1,0 +1,90 @@
+<div class="page-header">
+  <h1 class="page-title">🍽️ Repas</h1>
+  <button class="btn btn-primary btn-sm" onclick="RepasPage.openAddModal()">+ Ajouter</button>
+</div>
+
+<!-- Week navigation -->
+<div class="flex items-center justify-between mb-16">
+  <button class="btn btn-ghost btn-sm" onclick="RepasPage.prevWeek()">← Semaine préc.</button>
+  <span id="repas-week-label" style="font-weight:600;font-size:0.9375rem"></span>
+  <button class="btn btn-ghost btn-sm" onclick="RepasPage.nextWeek()">Semaine suiv. →</button>
+</div>
+
+<div id="repas-grid"></div>
+
+<!-- Recipe book link -->
+<div class="section mt-24">
+  <h3 class="section-title">Recettes</h3>
+  <div id="recipes-list"></div>
+  <button class="btn btn-secondary btn-block mt-12" onclick="RepasPage.openRecipeModal(null)">+ Nouvelle recette</button>
+</div>
+
+<!-- Add meal modal -->
+<div id="meal-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('meal-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Ajouter un repas</h2>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="meal-date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Type</label>
+      <select class="form-select" id="meal-type">
+        <option value="lunch">🥗 Déjeuner</option>
+        <option value="dinner">🍝 Dîner</option>
+        <option value="breakfast">🥐 Petit-déj</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Repas</label>
+      <input type="text" class="form-input" id="meal-custom" placeholder="Pâtes carbo, Salade César...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Qui cuisine ?</label>
+      <select class="form-select" id="meal-cook">
+        <option value="damien">Damien</option>
+        <option value="lucie">Lucie</option>
+        <option value="">Pas défini</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('meal-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="RepasPage.saveMeal()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recipe modal -->
+<div id="recipe-modal" class="modal-overlay" onclick="if(event.target===this)App.closeModal('recipe-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="recipe-modal-title">Nouvelle recette</h2>
+    <div class="form-group">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-input" id="recipe-title" placeholder="Pâtes carbonara...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Préparation (min)</label>
+        <input type="number" class="form-input" id="recipe-prep" min="0" placeholder="15">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cuisson (min)</label>
+        <input type="number" class="form-input" id="recipe-cook" min="0" placeholder="20">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ingrédients (un par ligne)</label>
+      <textarea class="form-textarea" id="recipe-ingredients" placeholder="200g pâtes&#10;100g lardons&#10;2 oeufs"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Étapes</label>
+      <textarea class="form-textarea" id="recipe-steps" placeholder="1. Faire bouillir l'eau&#10;2. Cuire les pâtes..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('recipe-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="RepasPage.saveRecipe()">Enregistrer</button>
+    </div>
+  </div>
+</div>
