@@ -32,11 +32,18 @@ cp "$SCRIPT_DIR/$SERVICE" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now "$SERVICE"
 
+echo "==> Ensuring Tailscale HTTPS name on :8443 -> :3000"
+# The :443 root is claimed by capital_command (-> nginx :3031 -> reflex :3030),
+# so lutin gets its pretty HTTPS name on a dedicated port. Tailnet only.
+# Idempotent: re-running just re-asserts the same mapping.
+tailscale serve --bg --https=8443 http://127.0.0.1:3000
+
 echo ""
 echo "Done. Service status:"
 systemctl status "$SERVICE" --no-pager || true
 echo ""
-echo "App:      http://100.115.107.24:3000   (Tailscale) / http://localhost:3000 (local)"
+echo "App:      https://the-damiverse.taild8d00f.ts.net:8443/   (Tailscale HTTPS)"
+echo "          http://100.115.107.24:3000   (Tailscale IP) / http://localhost:3000 (local)"
 echo "Logs:     journalctl -u $SERVICE -f"
 echo "Restart:  sudo systemctl restart $SERVICE"
 echo "Stop:     sudo systemctl disable --now $SERVICE"

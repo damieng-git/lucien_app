@@ -18,9 +18,13 @@ npm start            # production, foreground (no watch)
 
 ## Production (systemd + Tailscale)
 
-Runs as `lucien.service` on port 3000, reachable over Tailscale at
-`http://100.115.107.24:3000` (LAN/tailnet only — no auth, no `tailscale serve`
-mapping; the pretty HTTPS URL root is claimed by capital_command's :3031 hop).
+Runs as `lucien.service` on port 3000. Reachable over Tailscale (tailnet only —
+no auth) at:
+- `https://the-damiverse.taild8d00f.ts.net:8443/` — pretty HTTPS name. On a
+  dedicated port because the `:443` root is claimed by capital_command
+  (`tailscale serve` → nginx :3031 → Reflex :3030). Set via
+  `tailscale serve --bg --https=8443 http://127.0.0.1:3000` (re-asserted by the installer).
+- `http://100.115.107.24:3000` — raw Tailscale IP (works with no serve mapping).
 
 ```bash
 sudo bash infra/install-lucien.sh    # (re)install + start the unit (idempotent)
