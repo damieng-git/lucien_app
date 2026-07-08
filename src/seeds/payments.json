@@ -1,9 +1,0 @@
-{
-  "payments": [
-    { "name": "Loyer", "amount": 1200, "day_of_month": 5, "paid_by": "damien", "split_ratio": 0.5, "category": "Loyer & charges", "auto_debit": 1 },
-    { "name": "Netflix", "amount": 15.99, "day_of_month": 15, "paid_by": "lucie", "split_ratio": 0.5, "category": "Abonnements", "auto_debit": 1 },
-    { "name": "Électricité", "amount": 85, "day_of_month": 10, "paid_by": "damien", "split_ratio": 0.5, "category": "Loyer & charges", "auto_debit": 1 },
-    { "name": "Internet", "amount": 29.99, "day_of_month": 20, "paid_by": "lucie", "split_ratio": 0.5, "category": "Abonnements", "auto_debit": 1 },
-    { "name": "Assurance habitation", "amount": 35, "day_of_month": 1, "paid_by": "damien", "split_ratio": 0.5, "category": "Loyer & charges", "auto_debit": 1 }
-  ]
-}

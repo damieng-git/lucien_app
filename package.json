@@ -1,12 +1,11 @@
 {
   "name": "maison",
   "version": "0.1.0",
-  "description": "Gestionnaire de tâches ménagères et dépenses pour Damien & Lucie",
+  "private": true,
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "seed": "node src/seed.js"
+    "dev": "node --watch src/server.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.0.0",
@@ -15,6 +14,5 @@
   },
   "engines": {
     "node": ">=20.0.0"
-  },
-  "private": true
+  }
 }

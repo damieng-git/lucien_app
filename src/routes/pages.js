@@ -1,52 +1,30 @@
 const router = require('express').Router();
 const path = require('path');
 const ejs = require('ejs');
-const fs = require('fs');
 
 const viewsDir = path.join(__dirname, '..', '..', 'views');
-const layoutPath = path.join(viewsDir, 'layout.ejs');
-const isDev = process.env.NODE_ENV !== 'production';
 
-let cachedLayout = null;
-
-function getLayout() {
-  if (!isDev && cachedLayout) return cachedLayout;
-  cachedLayout = fs.readFileSync(layoutPath, 'utf8');
-  return cachedLayout;
+function renderPage(res, view, opts = {}) {
+  const { page, title, pageScript } = opts;
+  const viewFile = path.join(viewsDir, `${view}.ejs`);
+  ejs.renderFile(viewFile, { page, title }, (err, content) => {
+    if (err) { console.error(err); return res.status(500).send('Render error'); }
+    res.render('layout', { page, title, content, pageScript: pageScript || view });
+  });
 }
 
-function renderPage(res, page, title, pageScript) {
-  try {
-    const contentPath = path.join(viewsDir, `${page}.ejs`);
-    const content = ejs.render(
-      fs.readFileSync(contentPath, 'utf8'),
-      { page, title }
-    );
-    const html = ejs.render(getLayout(), {
-      page,
-      title,
-      pageScript: pageScript || null,
-      content
-    });
-    res.send(html);
-  } catch (err) {
-    console.error(`Error rendering page "${page}":`, err);
-    res.status(500).send('Internal Server Error');
-  }
-}
-
-router.get('/', (req, res) => renderPage(res, 'index', 'Accueil', 'index'));
-router.get('/calendrier', (req, res) => renderPage(res, 'calendrier', 'Calendrier', 'calendrier'));
-router.get('/taches', (req, res) => renderPage(res, 'log', 'Toutes les tâches', 'log'));
-router.get('/depenses', (req, res) => renderPage(res, 'expenses', 'Dépenses', 'expenses'));
-router.get('/paiements', (req, res) => renderPage(res, 'paiements', 'Paiements', 'paiements'));
-router.get('/listes', (req, res) => renderPage(res, 'listes', 'Listes', 'listes'));
-router.get('/historique', (req, res) => renderPage(res, 'history', 'Historique', 'history'));
-router.get('/gerer', (req, res) => renderPage(res, 'tasks', 'Gérer les tâches', 'tasks'));
-router.get('/contacts', (req, res) => renderPage(res, 'contacts', 'Contacts', 'contacts'));
-router.get('/chat', (req, res) => renderPage(res, 'chat', 'Suivi chat', 'chat'));
-router.get('/repas', (req, res) => renderPage(res, 'repas', 'Repas', 'repas'));
-router.get('/projets', (req, res) => renderPage(res, 'projets', 'Projets', 'projets'));
-router.get('/recompenses', (req, res) => renderPage(res, 'recompenses', 'Récompenses', 'recompenses'));
+router.get('/', (req, res) => renderPage(res, 'index', { page: 'index', title: 'Accueil' }));
+router.get('/taches', (req, res) => renderPage(res, 'log', { page: 'log', title: 'Toutes les tâches', pageScript: 'log' }));
+router.get('/gerer', (req, res) => renderPage(res, 'tasks', { page: 'tasks', title: 'Gérer les tâches', pageScript: 'tasks' }));
+router.get('/depenses', (req, res) => renderPage(res, 'expenses', { page: 'expenses', title: 'Dépenses', pageScript: 'expenses' }));
+router.get('/calendrier', (req, res) => renderPage(res, 'calendrier', { page: 'calendrier', title: 'Calendrier', pageScript: 'calendrier' }));
+router.get('/contacts', (req, res) => renderPage(res, 'contacts', { page: 'contacts', title: 'Contacts', pageScript: 'contacts' }));
+router.get('/listes', (req, res) => renderPage(res, 'listes', { page: 'listes', title: 'Listes', pageScript: 'listes' }));
+router.get('/paiements', (req, res) => renderPage(res, 'paiements', { page: 'paiements', title: 'Paiements', pageScript: 'paiements' }));
+router.get('/repas', (req, res) => renderPage(res, 'repas', { page: 'repas', title: 'Repas', pageScript: 'repas' }));
+router.get('/recompenses', (req, res) => renderPage(res, 'recompenses', { page: 'recompenses', title: 'Récompenses', pageScript: 'recompenses' }));
+router.get('/projets', (req, res) => renderPage(res, 'projets', { page: 'projets', title: 'Projets', pageScript: 'projets' }));
+router.get('/chat', (req, res) => renderPage(res, 'chat', { page: 'chat', title: 'Suivi chat', pageScript: 'chat' }));
+router.get('/historique', (req, res) => renderPage(res, 'history', { page: 'history', title: 'Historique', pageScript: 'history' }));
 
 module.exports = router;

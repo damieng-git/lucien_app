@@ -35,7 +35,6 @@ app.use('/api/pet-records', require('./routes/pet-records'));
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/search', require('./routes/search'));
 app.use('/api/weather', require('./routes/weather'));
-app.use('/api/assignment', require('./routes/assignment'));
 app.use('/api/weekly-retro', require('./routes/weekly-retro'));
 app.use('/api/rewards', require('./routes/rewards'));
 app.use('/api/bonus-points', require('./routes/bonus-points'));

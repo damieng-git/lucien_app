@@ -69,8 +69,6 @@ Deux personnes, un appartement, un chat. Les tâches ménagères sont déséquil
 ├── src/
 │   ├── server.js                   # Point d'entrée Express
 │   ├── db.js                       # Connexion SQLite + migrations auto
-│   ├── schema.sql                  # Schéma initial de la base
-│   ├── seed.js                     # Données initiales
 │   ├── helpers.js                  # Fonctions utilitaires
 │   ├── migrations/                 # Migrations incrémentales (SQL)
 │   │   ├── 001_initial.sql
@@ -92,7 +90,6 @@ Deux personnes, un appartement, un chat. Les tâches ménagères sont déséquil
 │   │   ├── my-day.js               # /api/my-day
 │   │   ├── reschedules.js          # /api/reschedules
 │   │   ├── task-cancellations.js   # /api/task-cancellations
-│   │   ├── assignment.js           # /api/assignment
 │   │   ├── events.js               # /api/events
 │   │   ├── contacts.js             # /api/contacts
 │   │   ├── lists.js                # /api/lists
@@ -107,17 +104,8 @@ Deux personnes, un appartement, un chat. Les tâches ménagères sont déséquil
 │   │   ├── search.js               # /api/search
 │   │   ├── weather.js              # /api/weather
 │   │   └── weekly-retro.js         # /api/weekly-retro
-│   ├── seeds/                      # Données de seed (JSON)
-│   │   ├── contacts.json
-│   │   ├── lists.json
-│   │   ├── payments.json
-│   │   ├── recipes.json
-│   │   └── tasks.json
 │   └── services/
-│       ├── assignment.js           # Logique d'attribution des tâches
-│       ├── grocery.js              # Gestion des courses
 │       ├── notifications.js        # Notifications
-│       ├── scheduler.js            # Tâches planifiées (cron)
 │       └── weather.js              # Service météo
 │
 ├── views/                          # Templates EJS
