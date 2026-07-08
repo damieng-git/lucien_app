@@ -1,0 +1,28 @@
+[Unit]
+Description=Lutin (lucien_app) — household task manager (Express, port 3000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=damien
+WorkingDirectory=/home/damien/damiverse_apps/lucien_app
+
+# LAN/Tailnet only, single household, no auth. Binds 0.0.0.0 so it is reachable
+# over Tailscale at http://100.115.107.24:3000 (no `tailscale serve` mapping —
+# the pretty HTTPS URL root is claimed by capital_command's :3031 hop).
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# systemd does not source nvm, so point at the absolute nvm Node binary.
+# If Node is upgraded via nvm, update this path and re-run infra/install-lucien.sh.
+ExecStart=/home/damien/.nvm/versions/node/v22.22.3/bin/node src/server.js
+
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lucien
+
+[Install]
+WantedBy=multi-user.target

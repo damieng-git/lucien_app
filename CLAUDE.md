@@ -6,16 +6,32 @@ Mobile-first. No auth (single household, LAN only).
 ## Stack
 
 Node.js (≥20) + Express + EJS templates + SQLite (`better-sqlite3`) + vanilla JS/CSS.
-Process manager: **pm2** in production.
+Process manager: **systemd** (`lucien.service`) in production, running as user `damien`.
 
 ## Run
 
 ```bash
 npm install
 npm run dev          # dev with --watch → http://localhost:3000
-npm start            # production (no watch)
-pm2 start src/server.js --name lucien   # prod via pm2
+npm start            # production, foreground (no watch)
 ```
+
+## Production (systemd + Tailscale)
+
+Runs as `lucien.service` on port 3000, reachable over Tailscale at
+`http://100.115.107.24:3000` (LAN/tailnet only — no auth, no `tailscale serve`
+mapping; the pretty HTTPS URL root is claimed by capital_command's :3031 hop).
+
+```bash
+sudo bash infra/install-lucien.sh    # (re)install + start the unit (idempotent)
+systemctl status lucien.service
+journalctl -u lucien.service -f      # logs
+sudo systemctl restart lucien.service
+```
+
+systemd does not source nvm, so `infra/lucien.service` pins the absolute nvm Node
+path. If Node is upgraded, update `ExecStart` there and re-run the installer.
+After changing app code, `sudo systemctl restart lucien.service`.
 
 ## Layout
 
